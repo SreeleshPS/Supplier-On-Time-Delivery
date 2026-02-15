@@ -1,0 +1,154 @@
+{
+  "title": "Vendor On‑Time Delivery in Manufacturing — Public Dataset (Anonymized)",
+  "description": "An anonymized purchase‑order line dataset capturing requested, confirmed, and actual delivery dates,\ndelivery status labels (Ontime, On Date, Early, Delayed), and supporting vendor/item/site attributes for\npredictive modeling of on‑time delivery in manufacturing.",
+  "version": "1.0.0",
+  "created": "2026-02-15",
+  "creators": [
+    {
+      "name": "Sreelesh PS",
+      "affiliation": "REPLACE_ME_ORG",
+      "orcid": "REPLACE_ME_ORCID"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "identifier": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "provenance": {
+    "source": "Internal procurement system of a large manufacturing organization (anonymized)",
+    "unit_of_observation": "Purchase‑order line",
+    "approval_reference": "REPLACE_ME_APPROVAL_REF",
+    "collection_period": "REPLACE_ME_PERIOD"
+  },
+  "keywords": [
+    "supply chain",
+    "on‑time delivery",
+    "manufacturing",
+    "procurement",
+    "machine learning",
+    "predictive modeling"
+  ],
+  "target": {
+    "label": "delivery_status",
+    "classes": [
+      "Ontime",
+      "On Date",
+      "Early",
+      "Delayed"
+    ]
+  },
+  "resources": [
+    {
+      "path": "data/dataset.csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "po_line_id",
+            "type": "string",
+            "description": "Pseudonymous PO line identifier"
+          },
+          {
+            "name": "po_line_number",
+            "type": "integer",
+            "description": "Line number within the PO"
+          },
+          {
+            "name": "supplier_id",
+            "type": "string",
+            "description": "Pseudonymous supplier identifier"
+          },
+          {
+            "name": "supplier_group",
+            "type": "string",
+            "description": "Internal vendor group/bucket"
+          },
+          {
+            "name": "site_id",
+            "type": "string",
+            "description": "Receiving site/plant code"
+          },
+          {
+            "name": "buyer_id",
+            "type": "string",
+            "description": "Pseudonymous buyer identifier"
+          },
+          {
+            "name": "item_category",
+            "type": "string",
+            "description": "Item/material category"
+          },
+          {
+            "name": "procurement_classification",
+            "type": "string",
+            "description": "Internal procurement class/type"
+          },
+          {
+            "name": "requested_delivery_date",
+            "type": "date",
+            "description": "Requested delivery date (YYYY‑MM‑DD)"
+          },
+          {
+            "name": "confirmed_delivery_date",
+            "type": "date",
+            "description": "Supplier‑confirmed date (YYYY‑MM‑DD)"
+          },
+          {
+            "name": "actual_delivery_date",
+            "type": "date",
+            "description": "Actual goods receipt date (YYYY‑MM‑DD)"
+          },
+          {
+            "name": "req_to_act_days",
+            "type": "integer",
+            "description": "Actual − requested (days)"
+          },
+          {
+            "name": "conf_to_act_days",
+            "type": "integer",
+            "description": "Actual − confirmed (days)"
+          },
+          {
+            "name": "delivery_status",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "Ontime",
+                "On Date",
+                "Early",
+                "Delayed"
+              ]
+            },
+            "description": "Delivery class label"
+          },
+          {
+            "name": "po_total_lines",
+            "type": "integer",
+            "description": "Total number of lines on the PO"
+          },
+          {
+            "name": "supplier_region",
+            "type": "string",
+            "description": "Geography e.g., Domestic/EU/International"
+          }
+        ]
+      }
+    }
+  ],
+  "ethics": {
+    "pii": false,
+    "de_identification": [
+      "Hash or pseudonymize supplier/buyer/site identifiers",
+      "Remove direct names, addresses, emails, phone numbers",
+      "Generalize geographies to regions"
+    ],
+    "usage": "For research and academic purposes. Do not attempt re‑identification."
+  },
+  "maintenance": {
+    "contact": "REPLACE_ME_CONTACT_EMAIL",
+    "status": "active"
+  },
+  "citation": "Sreelesh PS (2026). Vendor On‑Time Delivery in Manufacturing — Public Dataset (Anonymized). Version 1.0.0."
+}
